@@ -44,22 +44,24 @@ nav_order: 1
 <style>
 .apps-header {
   text-align: center;
-  padding: 0.125rem 0 0.2rem 0;
+  padding: 0.125rem 0 1.5rem 0;
 }
 
 .apps-header h1 {
-  font-size: 2.5rem;
-  font-weight: 300;
-  color: var(--global-theme-color);
-  margin: 0 0 0.75rem 0;
-  letter-spacing: -0.02em;
+  font-size: 2.25rem;
+  font-weight: 500;
+  color: var(--global-text-color);
+  margin: 0.5rem 0 0.5rem 0;
+  letter-spacing: -0.03em;
 }
 
 .apps-header p {
-  font-size: 0.95rem;
-  color: var(--global-text-color-light);
+  font-family: var(--global-font-mono);
+  font-size: 0.85rem;
+  color: var(--global-text-color-muted);
   margin: 0;
-  max-width: 400px;
+  max-width: 460px;
+  text-wrap: balance;
   margin: 0 auto;
   line-height: 1.5;
 }
@@ -149,6 +151,7 @@ nav_order: 1
 }
 
 .app-link-visit {
+  font-family: var(--global-font-mono);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--global-text-color-light);
