@@ -211,10 +211,15 @@ blockquote {
   padding-bottom: 4vh;
 }
 
+.home-inner {
+  width: 100%;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
 .home-intro {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 2rem;
 }
 
@@ -269,11 +274,81 @@ blockquote {
   }
 }
 
+.home-recent {
+  margin-top: 3.5rem;
+}
+
+.home-recent-heading {
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--global-text-color-muted);
+}
+
+.home-recent-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--global-divider-color);
+
+  li {
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.7rem 0;
+    color: var(--global-text-color);
+    text-decoration: none;
+
+    &:hover .home-recent-title,
+    &:focus-visible .home-recent-title {
+      color: var(--global-theme-color);
+    }
+  }
+
+  time {
+    flex: none;
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    color: var(--global-text-color-muted);
+  }
+}
+
+.home-recent-title {
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  transition: color 0.15s ease;
+}
+
+.home-recent-all {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  color: var(--global-text-color-muted);
+
+  &:hover {
+    color: var(--global-theme-color);
+  }
+}
+
 @media (max-width: 575.98px) {
   .home-intro {
     flex-direction: column;
     gap: 1.25rem;
     text-align: center;
+  }
+
+  .home-recent {
+    margin-top: 2.75rem;
   }
 
   .home-avatar {
@@ -318,10 +393,13 @@ blockquote {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
+  // Content scrolling underneath blurs instead of showing through as faint text
+  background-color: color-mix(in srgb, var(--global-bg-color) 85%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
   // Fixed height to prevent layout shift
   height: 56px;
   min-height: 56px;
-  opacity: 0.95;
 }
 
 // Mobile nav menu - solid background to prevent overlap issues
@@ -768,6 +846,49 @@ html.transition *:after {
         color: var(--global-theme-color);
       }
     }
+  }
+}
+
+// Reading column: post text sits at a comfortable measure, centered;
+// code, tables, images and diagrams keep the full content width
+.post .post-header {
+  max-width: $reading-measure;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-content #markdown-content {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+
+  > p,
+  > ul,
+  > ol,
+  > dl,
+  > blockquote,
+  > h1,
+  > h2,
+  > h3,
+  > h4,
+  > h5,
+  > h6,
+  > hr,
+  > details {
+    max-width: $reading-measure;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  > p:has(> img, > a > img, > video, > iframe, > svg) {
+    max-width: none;
+  }
+
+  p {
+    margin-bottom: 1.15em;
+  }
+
+  li + li {
+    margin-top: 0.35em;
   }
 }
 

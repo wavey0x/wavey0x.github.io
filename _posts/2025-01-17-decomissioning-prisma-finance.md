@@ -2,7 +2,7 @@
 layout: post
 title: Decommissioning Prisma Finance - A Turbulent but Ultimately Soft-Landing
 date: 2025-01-17 00:00:00
-description: How I was able to permissionlessly resolve a code inefficiency and drop costs by over 50%.
+description: Working around a Trove Manager accounting bug, closing a stability pool exploit, and handling an upward depeg while winding down Prisma Finance.
 tags: Resupply Prisma
 featured: true
 ---

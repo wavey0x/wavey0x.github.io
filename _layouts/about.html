@@ -4,27 +4,46 @@ layout: default
 
 <!-- about.html -->
 <div class="home">
-  <div class="home-intro">
-    {%- if page.profile.image %}
-    <img
-      class="home-avatar"
-      src="{{ page.profile.image | prepend: 'assets/img/' | relative_url | bust_file_cache }}"
-      alt="{{ site.first_name }} pfp"
-      width="128"
-      height="128"
-    />
-    {%- endif %}
-    <div class="home-text">
-      <h1 class="home-name">{{ site.first_name }}.</h1>
-      {%- if page.subtitle %}
-      <p class="home-tagline">{{ page.subtitle }}</p>
+  <div class="home-inner">
+    <div class="home-intro">
+      {%- if page.profile.image %}
+      <img
+        class="home-avatar"
+        src="{{ page.profile.image | prepend: 'assets/img/' | relative_url | bust_file_cache }}"
+        alt="{{ site.first_name }} pfp"
+        width="128"
+        height="128"
+      />
       {%- endif %}
-      {%- if page.social %}
-      <div class="home-social">
-        {% include social.html %}
+      <div class="home-text">
+        <h1 class="home-name">{{ site.first_name }}.</h1>
+        {%- if page.subtitle %}
+        <p class="home-tagline">{{ page.subtitle }}</p>
+        {%- endif %}
+        {%- if page.social %}
+        <div class="home-social">
+          {% include social.html %}
+        </div>
+        {%- endif %}
       </div>
-      {%- endif %}
     </div>
+
+    {%- if page.recent_posts and site.posts.size > 0 %}
+    <section class="home-recent" aria-labelledby="home-recent-heading">
+      <h2 id="home-recent-heading" class="home-recent-heading">recent writing</h2>
+      <ul class="home-recent-list">
+        {%- for post in site.posts limit: page.recent_posts %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            <span class="home-recent-title">{{ post.title }}</span>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+      <a class="home-recent-all" href="{{ '/posts/' | relative_url }}">all writing</a>
+    </section>
+    {%- endif %}
   </div>
 
   <div class="clearfix">

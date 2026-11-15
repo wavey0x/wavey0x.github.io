@@ -8,6 +8,7 @@
     {%- else -%}
         {%- capture title -%}{{ site.title }}{%- endcapture -%}
     {%- endif -%}
+    {%- assign title = title | strip -%}
     {% if page.url == '/posts/index.html' %}
         {{ site.blog_nav_title }} | {{ title }}
     {%- elsif page.title != "blank" and page.url != "/" -%}
@@ -20,7 +21,7 @@
         {{ title }}
     {%- endif -%}
     </title>
-    <meta name="author" content="{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}" />
+    <meta name="author" content="{{ title }}" />
     <meta name="description" content="{%- if page.description -%}{{ page.description }}{%- else -%}{{ site.description }}{%- endif -%}" />
 {%- if page.keywords or site.keywords %}
     <meta name="keywords" content="{%- if page.keywords -%}{{ page.keywords }}{%- else -%}{{ site.keywords }}{%- endif -%}" />
@@ -33,24 +34,39 @@
     {%- endunless -%}
 {%- endif -%}
 
+{%- comment -%} Posts get a generated 1200x630 card (_og/generate.py); other pages use the site pfp {%- endcomment -%}
+{%- if page.og_image -%}
+    {%- assign og_image = page.og_image -%}
+{%- elsif is_blog_post and page.slug -%}
+    {%- assign og_image = '/assets/img/og/' | append: page.slug | append: '.png' | absolute_url -%}
+    {%- assign og_image_is_card = true -%}
+{%- else -%}
+    {%- assign og_image = site.og_image -%}
+{%- endif -%}
+
 {%- if site.serve_og_meta %}
     <!-- OpenGraph -->
     <meta property="og:site_name" content="{{ title }}" />
     <meta property="og:type" content="{%- if is_blog_post -%}article{%- else -%}website{%- endif -%}" />
-    <meta property="og:title" content="{%- if page.title -%}{{ title }} | {{ page.title }}{%- else -%}{{ title }}{%- endif -%}" />
+    <meta property="og:title" content="{%- if page.title and page.url != '/' -%}{{ page.title }}{%- else -%}{{ title }}{%- endif -%}" />
     <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}" />
     <meta property="og:description" content="{%- if page.description -%}{{ page.description }}{%- else -%}{{ site.description }}{%- endif -%}" />
-    {% if page.og_image or site.og_image -%}
-    <meta property="og:image" content="{%- if page.og_image -%}{{ page.og_image }}{%- else -%}{{ site.og_image }}{%- endif -%}" />
+    {% if og_image -%}
+    <meta property="og:image" content="{{ og_image }}" />
+    {%- if og_image_is_card %}
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ page.title | escape }}" />
+    {%- endif %}
     {%- endif %}
     <meta property="og:locale" content="{{ site.lang }}" />
 
     <!-- Twitter card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="{%- if page.title -%}{{ page.title }}{%- else -%}{{ title }}{%- endif -%}" />
+    <meta name="twitter:card" content="{%- if og_image_is_card -%}summary_large_image{%- else -%}summary{%- endif -%}" />
+    <meta name="twitter:title" content="{%- if page.title and page.url != '/' -%}{{ page.title }}{%- else -%}{{ title }}{%- endif -%}" />
     <meta name="twitter:description" content="{%- if page.description -%}{{ page.description }}{%- else -%}{{ site.description }}{%- endif -%}" />
-    {% if page.og_image or site.og_image -%}
-    <meta name="twitter:image" content="{%- if page.og_image -%}{{ page.og_image }}{%- else -%}{{ site.og_image }}{%- endif -%}" />
+    {% if og_image -%}
+    <meta name="twitter:image" content="{{ og_image }}" />
     {%- endif %}
     {% if site.x_username -%}
     <meta name="twitter:site" content="@{{ site.x_username }}" />
@@ -68,29 +84,29 @@
         {%- assign sameaslinks = sameaslinks | push: link -%}
     {%- endif -%}
     {%- if site.x_username -%}
-        {%- capture link -%}https://twitter.com/{{ site.x_username }}{%- endcapture -%}
+        {%- capture link -%}https://x.com/{{ site.x_username }}{%- endcapture -%}
         {%- assign sameaslinks = sameaslinks | push: link -%}
     {%- endif -%}
-    {%- if sameaslinks != blank -%}
-        {%- assign sameaslinks = sameaslinks | split: "" -%}
-    {%- endif -%}
-
+    {%- if page.description -%}{%- assign ld_description = page.description -%}{%- else -%}{%- assign ld_description = site.description -%}{%- endif -%}
+    {%- if page.title and page.url != '/' -%}{%- assign ld_headline = page.title -%}{%- else -%}{%- assign ld_headline = title -%}{%- endif %}
     <script type="application/ld+json">
     {
-        "author":
-        {
-            "@type": "Person",
-            "name": "{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}"
-        },
-        "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
+        "@context": "https://schema.org",
         "@type": "{%- if is_blog_post -%}BlogPosting{%- else -%}WebSite{%- endif -%}",
-        "description": "{%- if page.description -%}{{ page.description }}{%- else if site.description -%}{{ site.description }}{%- endif -%}",
-        "headline": "{%- if page.title -%}{{ page.title }}{%- else -%}{{ site.title }}{%- endif -%}",
-        {% if sameaslinks != blank -%}
-        "sameAs": {{ sameaslinks }},
+        "url": {{ page.url | replace: 'index.html', '' | absolute_url | jsonify }},
+        "name": {{ title | jsonify }},
+        "headline": {{ ld_headline | strip | jsonify }},
+        "description": {{ ld_description | strip | jsonify }},
+        {%- if is_blog_post %}
+        "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
         {%- endif %}
-        "name": "{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}",
-        "@context": "https://schema.org"
+        {%- if sameaslinks != blank %}
+        "sameAs": {{ sameaslinks | jsonify }},
+        {%- endif %}
+        "author": {
+            "@type": "Person",
+            "name": {{ title | jsonify }}
+        }
     }
     </script>
 {%- endif %}

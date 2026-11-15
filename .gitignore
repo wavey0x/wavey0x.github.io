@@ -1,4 +1,5 @@
 _site
+assets/img/og/
 .bundle
 .sass-cache
 .jekyll-cache
