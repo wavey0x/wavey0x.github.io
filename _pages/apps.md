@@ -13,31 +13,26 @@ nav_order: 1
   <p>some apps i've built for exploring evm and protocol data</p>
 </div>
 
-<div class="apps-grid">
-{% for app in site.data.apps %}
-  <a href="{{ app.url }}" class="app-card" target="_blank" rel="noopener">
-    <div class="app-icon">
-      {% if app.logo %}
-        <img src="{{ '/assets/img/' | append: app.logo | relative_url }}" alt="{{ app.title }}">
-      {% else %}
-        <i class="fas fa-cube"></i>
-      {% endif %}
+<ul class="apps-list">
+{%- for app in site.data.apps %}
+  {%- assign domain = app.url | remove: 'https://' | remove: 'http://' | remove: 'www.' | split: '/' | first %}
+  <li class="app-row">
+    <span class="app-icon">
+      {%- if app.logo %}
+      <img src="{{ '/assets/img/' | append: app.logo | relative_url }}" alt="" width="36" height="36" loading="lazy">
+      {%- endif %}
+    </span>
+    <div class="app-body">
+      <h2 class="app-title"><a class="app-link" href="{{ app.url }}" target="_blank" rel="noopener">{{ app.title }}</a></h2>
+      <p class="app-desc">{{ app.description }}</p>
     </div>
-    <div class="app-info">
-      <h3>{{ app.title }}</h3>
-      <p>{{ app.description }}</p>
-    </div>
-    <div class="app-links">
-      <span class="app-link-visit">
-        Visit <i class="fas fa-arrow-right"></i>
-      </span>
-      <span class="app-link-github" role="button" tabindex="0" aria-label="View {{ app.title }} on GitHub" onclick="event.preventDefault(); event.stopPropagation(); window.open('{{ app.github }}', '_blank');" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); event.stopPropagation(); window.open('{{ app.github }}', '_blank');}">
-        <i class="fab fa-github"></i>
-      </span>
-    </div>
-  </a>
-{% endfor %}
-</div>
+    <span class="app-domain">{{ domain }}</span>
+    {%- if app.github %}
+    <a class="app-source" href="{{ app.github }}" target="_blank" rel="noopener" title="Source on GitHub" aria-label="{{ app.title }} source on GitHub"><i class="fa-brands fa-github"></i></a>
+    {%- endif %}
+  </li>
+{%- endfor %}
+</ul>
 
 </div>
 
@@ -59,152 +54,166 @@ nav_order: 1
   font-family: var(--global-font-mono);
   font-size: 0.85rem;
   color: var(--global-text-color-muted);
-  margin: 0;
   max-width: 460px;
-  text-wrap: balance;
   margin: 0 auto;
   line-height: 1.5;
+  text-wrap: balance;
 }
 
-.apps-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  max-width: 480px;
-  margin: 0 auto;
+.apps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.app-card {
-  display: flex;
+/* One row per app: the whole row opens the app, the GitHub icon opens the source */
+.app-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto auto;
+  grid-template-areas: "icon body domain source";
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-radius: 10px;
-  background: transparent;
-  border: 1px solid var(--global-divider-color);
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
+  column-gap: 1.1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
 }
 
-.app-card:hover {
-  background: rgba(128, 128, 128, 0.1);
-  border-color: var(--global-theme-color);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  text-decoration: none;
-  color: inherit;
-}
-
-.app-card:focus {
-  outline: 2px solid var(--global-theme-color);
-  outline-offset: 2px;
+.app-row:first-child {
+  border-top: 1px solid var(--global-divider-color);
 }
 
 .app-icon {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--global-divider-color);
+  grid-area: icon;
+  position: relative;
+  width: 36px;
+  height: 36px;
   border-radius: 8px;
-  color: var(--global-text-color-light);
-  font-size: 1.1rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  background: var(--global-divider-color);
 }
 
 .app-icon img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  border-radius: 8px;
+  max-width: none;
+  object-fit: cover;
 }
 
-.app-info {
-  flex: 1;
-  min-width: 0;
+/* hairline frame so light and dark logos sit on the page the same way */
+.app-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.25);
 }
 
-.app-info h3 {
-  margin: 0 0 0.2rem 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--global-text-color);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+.app-body {
+  grid-area: body;
 }
 
-.app-info p {
+.app-title {
   margin: 0;
-  font-size: 0.8rem;
-  color: var(--global-text-color-light);
-  line-height: 1.4;
-}
-
-.app-links {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-}
-
-.app-link-visit {
-  font-family: var(--global-font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--global-text-color-light);
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  text-decoration: none;
-  padding: 0.4rem 0.75rem;
-  border-radius: 5px;
-  transition: color 0.15s ease, background 0.15s ease;
-}
-
-.app-link-visit:hover {
-  color: var(--global-text-color);
-  background: var(--global-divider-color);
-  text-decoration: none;
-}
-
-.app-link-github {
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  color: var(--global-text-color);
   font-size: 1rem;
-  transition: background 0.15s ease;
-  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
 }
 
-.app-link-github:hover {
-  background: var(--global-divider-color);
+.app-link,
+.app-link:hover {
+  color: var(--global-text-color);
   text-decoration: none;
 }
 
-.app-link-github:focus {
+.app-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.app-link:focus-visible {
+  outline: none;
+}
+
+.app-link:focus-visible::after {
   outline: 2px solid var(--global-theme-color);
   outline-offset: 2px;
-  background: var(--global-divider-color);
+  border-radius: 6px;
 }
 
-@media (max-width: 500px) {
+.app-desc {
+  margin: 0.2rem 0 0 0;
+  max-width: 34rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--global-text-color-muted);
+}
+
+.app-domain {
+  grid-area: domain;
+  font-family: var(--global-font-mono);
+  font-size: 0.75rem;
+  color: var(--global-text-color-muted);
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.app-source {
+  grid-area: source;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  padding: 0.35rem;
+  margin-right: -0.35rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: var(--global-text-color-muted);
+  transition: color 0.15s ease;
+}
+
+.app-row:hover .app-link {
+  color: var(--global-theme-color);
+}
+
+.app-row:hover .app-domain {
+  color: var(--global-text-color);
+}
+
+.app-source:hover,
+.app-source:focus-visible {
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+
+.app-source:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 1px;
+}
+
+@media (max-width: 575.98px) {
   .apps-header h1 {
     font-size: 2rem;
   }
 
-  .app-card {
-    padding: 0.875rem 1rem;
+  .app-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon body source"
+      ".    domain .";
+    align-items: start;
+    column-gap: 0.9rem;
   }
 
-  .app-link-visit {
-    display: none;
+  .app-icon {
+    width: 32px;
+    height: 32px;
+    margin-top: 0.15rem;
+  }
+
+  .app-domain {
+    margin-top: 0.35rem;
   }
 }
 </style>
