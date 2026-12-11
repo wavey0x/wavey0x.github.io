@@ -19,12 +19,12 @@
   url: https://vest.wavey.info/
   github: https://github.com/wavey0x/app2
 
-- title: safe txn deleter
+- title: safe sync
   category: tools
-  description: quickly delete transactions from your Safe multisig queue
-  logo: txn_deleter.svg
-  url: https://safe-txn-deleter.wavey.info/
-  github: https://github.com/wavey0x/safe-tx-deleter
+  description: sync a Safe's owners, proposers and transactions across every chain from one link
+  logo: safe-sync.svg
+  url: https://safe-sync.wavey.info/
+  github: https://github.com/wavey0x/safe-sync
 
 - title: wavey gist
   category: tools
