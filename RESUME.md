@@ -58,13 +58,14 @@ Frontend and indexer for inspecting, tracking, and creating Yearn/Curve vesting 
 - Supports live RPC reads, indexed escrow metadata, token pricing, local names, starred escrows, status filtering, claims, revokes, and disown actions.
 - Added a Python/web3.py indexer and daily GitHub Actions refresh for escrow and token datasets.
 
-### [Safe Transaction Deleter](https://github.com/wavey0x/safe-tx-deleter)
+### [Safe Sync](https://github.com/wavey0x/safe-sync)
 
-Client-side TypeScript app for deleting queued Safe multisig transactions proposed by the connected wallet.
+Multichain Safe tool that keeps one Safe's owners, threshold, and proposers the same on every chain, and runs one transaction batch across all of them from a single signing link. Live at [safe-sync.wavey.info](https://safe-sync.wavey.info).
 
-- Built a React/Vite/wagmi/viem SPA that discovers owner Safes across supported networks, supports manual lookup, and stores favorites locally.
-- Uses Safe Transaction Service APIs directly with no backend.
-- Implements proposer eligibility checks and EIP-712 delete signatures for queued transaction removal.
+- Diffs each chain's owners and threshold against one target, plans only the calls each Safe is missing, simulates every transaction on its chain, and checks its hash against the Safe contract.
+- Collects approvals through the Safe Transaction Service, privately through signed links that keep the batch in the URL fragment, or on-chain with `approveHash`, then executes Safe by Safe.
+- Decodes MultiSend and every call locally with Sourcify-verified ABIs, resolving proxies to their implementation, so signers see what each transaction does before connecting a wallet.
+- Ships as one self-contained static HTML file (TypeScript, lit-html, viem) with no backend, whose build prints a sha256 the live file can be checked against; tested end to end in a sandbox of 14 local chains, a mock Safe service, and a test wallet.
 
 ### DeFi Dashboards and Data APIs
 
@@ -103,4 +104,4 @@ Generated from public project data on May 3, 2026.
 
 - GitHub: 126 public repositories; 64 original repositories and 62 forks from the public API snapshot.
 - Most visible public project: `safesmith`, with 36 GitHub stars at generation time.
-- Public apps highlighted on the website: auctionscan, token vesting, SlotScan, crv.lol, rsup.lol, YBS dashboard, and Safe transaction deleter.
+- Public apps highlighted on the website: auctionscan, token vesting, SlotScan, crv.lol, rsup.lol, YBS dashboard, and Safe Sync.
