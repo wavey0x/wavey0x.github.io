@@ -7,7 +7,7 @@
 
 - title: 0xtagger
   category: tools
-  description: tag Ethereum addresses once and see your labels across Etherscan and Safe
+  description: a private, agent-friendly Ethereum address book in your browser or on your own server
   logo: 0xtagger.svg
   url: https://github.com/wavey0x/0xtagger
 
