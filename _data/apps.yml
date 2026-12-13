@@ -55,12 +55,11 @@
   url: https://auctionscan.info/
   github: https://github.com/wavey0x/Auctionscan
 
-- title: aave watch
+- title: styfi
   category: dashboards
-  description: aave v3 core liquidation risk, carry bleed, and post-exploit borrow flow monitor
-  logo: aave-wavey-logo.svg
-  url: https://aave.wavey.info
-  github: https://github.com/wavey0x/aave-watch
+  description: stYFI holders ranked by Yearn governance voting power, with proposal support and turnout
+  logo: styfi-logo.svg
+  url: https://styfi.wavey.info
 
 - title: crv.lol
   category: dashboards
@@ -83,8 +82,9 @@
   url: https://ybs.wavey.info
   github: https://github.com/wavey0x/ybs-dash-app
 
-- title: styfi
+- title: aave watch
   category: dashboards
-  description: stYFI holders ranked by Yearn governance voting power, with proposal support and turnout
-  logo: styfi-logo.svg
-  url: https://styfi.wavey.info
+  description: aave v3 core liquidation risk, carry bleed, and post-exploit borrow flow monitor
+  logo: aave-wavey-logo.svg
+  url: https://aave.wavey.info
+  github: https://github.com/wavey0x/aave-watch
