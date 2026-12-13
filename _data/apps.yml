@@ -5,6 +5,12 @@
 
 # --- tools ---
 
+- title: 0xtagger
+  category: tools
+  description: tag Ethereum addresses once and see your labels across Etherscan and Safe
+  logo: 0xtagger.svg
+  url: https://github.com/wavey0x/0xtagger
+
 - title: slotscan
   category: tools
   description: human-readable evm storage layouts and intra-transaction storage changes

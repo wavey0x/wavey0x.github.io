@@ -103,10 +103,18 @@ nav_order: 1
   border-bottom: 1px solid var(--global-divider-color);
 }
 
-.app:nth-child(even) {
-  padding-left: 1.5rem;
-  padding-right: 0;
-  border-left: 1px solid var(--global-divider-color);
+@media (min-width: 576px) {
+  /* Pair from the end so an odd-sized group leads with one full-width app. */
+  .app:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .app:nth-last-child(odd):not(:first-child) {
+    padding-left: 1.5rem;
+    padding-right: 0;
+    border-left: 1px solid var(--global-divider-color);
+  }
 }
 
 .app-icon {
@@ -212,10 +220,8 @@ nav_order: 1
     grid-template-columns: 1fr;
   }
 
-  .app,
-  .app:nth-child(even) {
+  .app {
     padding: 1.1rem 0;
-    border-left: 0;
   }
 }
 </style>
