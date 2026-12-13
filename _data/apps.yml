@@ -5,18 +5,19 @@
 
 # --- tools ---
 
-- title: 0xtagger
-  category: tools
-  description: a private, agent-friendly Ethereum address book in your browser or on your own server
-  logo: 0xtagger.svg
-  url: https://github.com/wavey0x/0xtagger
-
 - title: slotscan
   category: tools
   description: human-readable evm storage layouts and intra-transaction storage changes
   logo: slotscan.svg
   url: https://slotscan.info
   github: https://github.com/wavey0x/slotscan
+
+- title: 0xtagger
+  category: tools
+  description: a private, agent-friendly Ethereum address book in your browser or on your own server
+  logo: 0xtagger.svg
+  url: https://github.com/wavey0x/0xtagger/blob/main/README.md
+  github: https://github.com/wavey0x/0xtagger
 
 - title: token vesting
   category: tools
