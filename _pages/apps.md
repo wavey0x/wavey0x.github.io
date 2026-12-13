@@ -10,7 +10,7 @@ nav_order: 1
 
 <div class="apps-header">
   <h1>apps</h1>
-  <p>some apps i've built for exploring evm and protocol data</p>
+  <p>tools and dashboards for exploring Ethereum and DeFi</p>
 </div>
 
 {%- comment -%} Groups render in this order; each app's `category` in _data/apps.yml picks its group {%- endcomment -%}
@@ -18,26 +18,27 @@ nav_order: 1
 {%- for group in groups %}
 <section class="apps-group" aria-labelledby="apps-{{ group }}">
   <h2 class="apps-group-heading" id="apps-{{ group }}">{{ group }}</h2>
-  <ul class="apps-grid">
+  <ul class="apps-list">
     {%- for app in site.data.apps %}
     {%- if app.category == group %}
     {%- assign domain = app.url | remove: 'https://' | remove: 'http://' | remove: 'www.' | split: '/' | first %}
     <li class="app">
       <span class="app-icon">
         {%- if app.logo %}
-        <img src="{{ '/assets/img/' | append: app.logo | relative_url }}" alt="" width="44" height="44" loading="lazy">
+        <img src="{{ '/assets/img/' | append: app.logo | relative_url }}" alt="" width="36" height="36" loading="lazy">
         {%- endif %}
       </span>
-      <div class="app-body">
+      <div class="app-identity">
         <h3 class="app-title"><a class="app-link" href="{{ app.url }}" target="_blank" rel="noopener">{{ app.title }}</a></h3>
-        <p class="app-desc">{{ app.description }}</p>
-        <p class="app-meta">
-          <span class="app-domain">{{ domain }}</span>
-          {%- if app.github %}
-          <a class="app-source" href="{{ app.github }}" target="_blank" rel="noopener" aria-label="{{ app.title }} source on GitHub">source</a>
-          {%- endif %}
-        </p>
+        <span class="app-domain">{{ domain }}</span>
       </div>
+      <p class="app-desc">{{ app.description }}</p>
+      {%- if app.github %}
+      <a class="app-source" href="{{ app.github }}" target="_blank" rel="noopener" aria-label="{{ app.title }} source on GitHub">source</a>
+      {%- endif %}
+      <svg class="app-arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12 12 4M4 4h8v8"/>
+      </svg>
     </li>
     {%- endif %}
     {%- endfor %}
@@ -49,79 +50,67 @@ nav_order: 1
 
 <style>
 .apps-header {
-  text-align: center;
-  padding: 0.125rem 0 1.25rem 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.125rem;
+  padding-top: 0.5rem;
 }
 
 .apps-header h1 {
-  font-size: 2.25rem;
-  font-weight: 500;
-  color: var(--global-text-color);
-  margin: 0.5rem 0 0.5rem 0;
-  letter-spacing: -0.03em;
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.04em;
 }
 
 .apps-header p {
   font-family: var(--global-font-mono);
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   color: var(--global-text-color-muted);
-  max-width: 460px;
-  margin: 0 auto;
-  line-height: 1.5;
+  margin: 0;
   text-wrap: balance;
 }
 
 .apps-group {
-  margin-top: 2rem;
+  margin-top: 1.75rem;
 }
 
 .apps-group-heading {
   margin: 0 0 0.6rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0;
-  color: var(--global-text-color-muted);
 }
 
-/* Two columns of equal cells divided by hairlines */
-.apps-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.apps-list {
   margin: 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--global-divider-color);
 }
 
-/* The whole cell opens the app; "source" sits above that link and opens GitHub */
+/* The whole row opens the app. The source link sits above that hit area. */
 .app {
   position: relative;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  column-gap: 1rem;
-  padding: 1.25rem 1.5rem 1.25rem 0;
+  grid-template-columns: 2.25rem minmax(9.625rem, 23%) 1fr 3.375rem 1rem;
+  grid-template-areas: "icon identity description source arrow";
+  align-items: center;
+  column-gap: 0.875rem;
+  padding: 0.875rem 0;
   border-bottom: 1px solid var(--global-divider-color);
 }
 
-@media (min-width: 576px) {
-  /* Pair from the end so an odd-sized group leads with one full-width app. */
-  .app:first-child:nth-last-child(odd) {
-    grid-column: 1 / -1;
-    padding-right: 0;
-  }
-
-  .app:nth-last-child(odd):not(:first-child) {
-    padding-left: 1.5rem;
-    padding-right: 0;
-    border-left: 1px solid var(--global-divider-color);
-  }
+.app:hover {
+  background: color-mix(in srgb, var(--global-text-color) 3%, transparent);
 }
 
 .app-icon {
+  grid-area: icon;
   position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  aspect-ratio: 1;
+  border-radius: 9px;
   overflow: hidden;
   background: var(--global-divider-color);
 }
@@ -143,9 +132,14 @@ nav_order: 1
   box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.25);
 }
 
+.app-identity {
+  grid-area: identity;
+  overflow-wrap: anywhere;
+}
+
 .app-title {
-  margin: 0.1rem 0 0;
-  font-size: 1rem;
+  margin: 0;
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.02em;
@@ -174,34 +168,33 @@ nav_order: 1
   border-radius: 4px;
 }
 
-.app:hover .app-link {
+.app:hover .app-link,
+.app:hover .app-arrow {
   color: var(--global-theme-color);
 }
 
 .app-desc {
-  margin: 0.3rem 0 0;
+  grid-area: description;
+  margin: 0;
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--global-text-color-muted);
+  text-wrap: pretty;
 }
 
-.app-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin: 0.6rem 0 0;
+.app-domain,
+.app-source {
+  display: block;
   font-family: var(--global-font-mono);
   font-size: 0.75rem;
-}
-
-.app-domain {
   color: var(--global-text-color-muted);
 }
 
 .app-source {
-  position: relative;
+  grid-area: source;
+  justify-self: end;
+  padding: 0.5rem 0;
   z-index: 1;
-  color: var(--global-text-color-muted);
 }
 
 .app-source:hover,
@@ -211,17 +204,23 @@ nav_order: 1
   text-underline-offset: 3px;
 }
 
-@media (max-width: 575.98px) {
-  .apps-header h1 {
-    font-size: 2rem;
-  }
+.app-arrow {
+  grid-area: arrow;
+  color: var(--global-text-color-muted);
+  pointer-events: none;
+}
 
-  .apps-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 680px) {
+  .apps-header {
+    flex-direction: column;
   }
 
   .app {
-    padding: 1.1rem 0;
+    grid-template-columns: 2rem 1fr auto 1rem;
+    grid-template-areas:
+      "icon identity source arrow"
+      ". description description description";
+    gap: 0.3125rem 0.625rem;
   }
 }
 </style>

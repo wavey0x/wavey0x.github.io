@@ -39,6 +39,13 @@
   url: https://gist.wavey.info
   github: https://github.com/wavey0x/gist
 
+- title: fork faucet
+  category: tools
+  description: fund test wallets and fast-forward time on Tenderly or local Anvil forks
+  logo: fork-faucet.svg
+  url: https://faucet.wavey.info/
+  github: https://github.com/wavey0x/tenderly-faucet
+
 # --- dashboards ---
 
 - title: auctionscan
